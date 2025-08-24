@@ -1,0 +1,181 @@
+.container {
+    position: relative;
+    background-color: #081f29;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+}
+
+.intro {
+    position: absolute;
+    margin: 0 auto;
+    left: 215px;
+    max-width: 650px;
+}
+
+h1 {
+    color: rgb(255, 255, 255);
+    font-size: 56px;
+    margin-bottom: 0.3rem;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+}
+
+.text {
+    color: orange;
+    font-size: 32px;
+    line-height: 36px;
+}
+
+.cursor {
+    font-size: 38px;
+    font-weight: 900;
+    color: orange;
+    animation: blink 0.8s infinite;
+}
+
+.intro p {
+    margin-top: 0.9rem;
+    color: white;
+    font-size: 20px;
+}
+
+.basicinfo {
+    margin-top: 1.5rem;
+    display: flex;
+    height: 25px;
+    gap: 2rem;
+    width: 345px;
+}
+
+.basicinfo a {
+    position: relative;
+    overflow: hidden;
+}
+
+.contacts,
+.resume {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-decoration: none;
+    padding: 10px 20px;
+    border: 2px solid orange;
+    border-radius: 12px;
+    background-color: transparent;
+    color: orange;
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    height: 100%;
+    width: 100px;
+    z-index: 1;
+}
+
+
+.basicinfo a::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 100%;
+    z-index: -1;
+    transition: .5s;
+    background-color: orange;
+}
+
+.basicinfo a:hover::before {
+    background-color: orange;
+    width: 100%;
+}
+
+.basicinfo a:nth-child(2):hover {
+    color: #292828;
+}
+
+.basicinfo a:nth-child(1):hover {
+    color: #292828;
+}
+
+@keyframes blink {
+
+    0%,
+    49% {
+        opacity: 1;
+    }
+
+    50%,
+    100% {
+        opacity: 0;
+    }
+}
+
+@media screen and (max-width: 1024px) {
+    .intro {
+        position: static;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: center;
+    }
+
+    .text {
+        font-size: 32px;
+    }
+}
+
+@media screen and (max-width: 768px) {
+    .intro {
+        left: 14px;
+        margin: 0 10px;
+        margin-left: 18px;
+    }
+
+    .text {
+        font-size: 1.8rem;
+    }
+    h1{
+        font-size: 44px;
+    }
+}
+
+@media (max-width: 480px) {
+    h1 {
+        font-size: 32px;
+    }
+
+    .text {
+        font-size: 25px;
+    }
+
+    .intro {
+        position: static;
+        display: flex;
+        justify-content: center;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        margin-left: 10px;
+        margin-right: 10px;
+    }
+
+    .intro p {
+        font-size: 18px;
+    }
+    .intro .basicinfo{
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    .resume, .contacts{
+        margin-top: 15px;
+        width: 90px;
+        font-size: 18px;
+    }
+}
